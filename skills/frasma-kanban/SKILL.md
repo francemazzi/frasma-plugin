@@ -27,6 +27,14 @@ Never invent task IDs. Always re-read version before a patch.
 - Suggest priority; do not overwrite it automatically. Do not infer urgency from tone alone.
 - `create_task` requires `title`, `description`, and `reason`. Title names the area and the outcome. Description is never a paraphrase of the title: include the reported fact, expected behavior, and a reproduction or acceptance criterion. If those are missing, ask instead of creating a thin card.
 
+## Project finance and documents
+
+- Read the source document in the MCP client. Send only the relevant structured fields to Frasma and identify any fields the source does not establish.
+- Use `import_project_commercial_agreement_draft` for a signed contract draft in Frasma. Show the user which draft needs review.
+- Use `get_project_finance`, `list_project_billing_entities`, and `get_project_client_balances` according to the user's role and the question. Use only the client balance view when answering for a client.
+- For an issued invoice, confirmed payment, or documented tax regime, use `prepare_project_finance_registration` if available. Share the Frasma preview for the Owner to approve. Call `apply_project_finance_registration` only after Frasma confirms approval and report the resulting receipt.
+- If a finance tool is missing, check whether Finance is enabled and whether the connection has the required permission. Ask for the missing authorization or evidence before proceeding.
+
 ## Tools
 
 `list_projects`, `get_project`, `get_project_workboard`, `list_tasks`, `get_task`, `list_task_conversations`, `search_project_knowledge`, `create_task`, `update_task`, `move_task`.

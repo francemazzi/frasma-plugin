@@ -76,6 +76,12 @@ Tools (as the signed-in user, with RBAC and optimistic locking):
 - `search_project_knowledge`
 - `create_task`, `update_task`, `move_task` — `create_task` requires a verifiable description (context, expected behavior, reproduction or acceptance), not a title paraphrase
 
+### Project finance and documents
+
+In projects with Finance enabled, the Frasma MCP can save a draft from a contract, read project finances and client balances, and list billing entities. Your Frasma role and grants determine which data you can see. Clients can see published balances for their own billing entities.
+
+Read the source document in your MCP client and pass the relevant structured fields to Frasma. For an issued invoice, confirmed payment, or documented tax regime, reconnect with the optional finance permission if needed. Frasma prepares a preview for the project Owner to approve before registration.
+
 The plugin also ships:
 
 - **Skill** `frasma-kanban` — when to read the board, when not to create a card, how to patch with `expectedVersion`
