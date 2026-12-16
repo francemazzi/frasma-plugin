@@ -82,6 +82,21 @@ In projects with Finance enabled, the Frasma MCP can save a draft from a contrac
 
 Read the source document in your MCP client and pass the relevant structured fields to Frasma. For an issued invoice, confirmed payment, or documented tax regime, reconnect with the optional finance permission if needed. Frasma prepares a preview for the project Owner to approve before registration.
 
+### CRM niches and weekly reports
+
+Use `list_workspaces` and pass the authorized `workspaceId` to each CRM call.
+Use `crm_list_niches` to resolve the niche and `crm_get_niche` to read its
+Markdown page and criteria. Owners and CRM administrators can submit only the
+fields to change through `crm_update_niche`.
+
+Use `crm_add_niche_log` for one weekly report or `crm_import_niche_logs` for
+a batch of up to 25 reports in the same niche. Keep each source `externalId`
+stable and reuse the UUID `requestId` on retry. Read back saved reports with
+`crm_list_niche_logs`, optionally filtering by ISO week range or external ID.
+
+Example read-only check after reconnecting: “In my authorized Frasma workspace,
+list the niches and show the weekly reports for the niche I select.”
+
 The plugin also ships:
 
 - **Skill** `frasma-kanban` — when to read the board, when not to create a card, how to patch with `expectedVersion`
